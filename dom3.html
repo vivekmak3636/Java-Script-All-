@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Data</title>
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    padding:40px;
+}
+
+#main{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+#main div{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+    padding-bottom:20px;
+}
+
+#main div:hover{
+    transform:translateY(-10px);
+}
+
+#main img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+#main h1{
+    font-size:28px;
+    margin:15px;
+    color:#222;
+}
+
+#main p{
+    margin:10px 15px;
+    color:#666;
+    line-height:1.5;
+    font-size:16px;
+}
+
+#main p:nth-of-type(2){
+    color:crimson;
+    font-size:22px;
+    font-weight:bold;
+}
+
+#main button{
+    margin-left:15px;
+    margin-top:10px;
+    padding:12px 25px;
+    border:none;
+    background:black;
+    color:white;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#main button:hover{
+    background:crimson;
+}
+    </style>
+</head>
+<body>
+
+    <div id="main"></div>
+
+    <script>
+
+        let cars = [
+            {
+                name: "Fortuner",
+                description: "Powerful SUV with premium features",
+                price: "49 Lakhs",
+                img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70"
+            },
+            {
+                name: "BMW X5",
+                description: "Luxury SUV with advanced technology",
+                price: "95 Lakhs",
+                img: "https://images.unsplash.com/photo-1555215695-3004980ad54e"
+            },
+            {
+                name: "Audi A6",
+                description: "Stylish sedan with comfortable interior",
+                price: "70 Lakhs",
+                img: "https://images.unsplash.com/photo-1549924231-f129b911e442"
+            },
+            {
+                name: "Mercedes C-Class",
+                description: "Elegant luxury car with smooth performance",
+                price: "72 Lakhs",
+                img: "https://images.unsplash.com/photo-1502877338535-766e1452684a"
+            },
+            {
+                name: "Thar",
+                description: "Off-road SUV for adventure lovers",
+                price: "18 Lakhs",
+                img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7"
+            },
+            {
+                name: "Swift",
+                description: "Compact hatchback with great mileage",
+                price: "9 Lakhs",
+                img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c"
+            },
+            {
+                name: "Creta",
+                description: "Popular family SUV with modern features",
+                price: "20 Lakhs",
+                img: "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d"
+            },
+            {
+                name: "Lamborghini",
+                description: "Super sports car with extreme speed",
+                price: "4 Crores",
+                img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b"
+            },
+            {
+                name: "Range Rover",
+                description: "Premium SUV with luxury comfort",
+                price: "2 Crores",
+                img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8"
+            },
+            {
+                name: "Tesla Model S",
+                description: "Electric car with futuristic technology",
+                price: "1.5 Crores",
+                img: "https://images.unsplash.com/photo-1509395176047-4a66953fd231"
+            },
+            {
+                name: "Porsche 911",
+                description: "Iconic sports car with high performance",
+                price: "1.8 Crores",
+                img: "https://images.unsplash.com/photo-1504215680853-026ed2a45def"
+            }
+        ];
+        cars.forEach(function(cars)
+        {
+            let div=document.createElement("div");
+            let images=document.createElement("img");
+            let h1=document.createElement("h1");
+            let price=document.createElement("p");
+            let description=document.createElement("p");
+            let btn=document.createElement("button");
+
+            images.src=cars.img;
+            h1.textContent=cars.name;
+            price.textContent=cars.description;
+            description.textContent=cars.price;
+            btn.textContent="order now";
+
+            div.appendChild(images)
+            div.appendChild(h1)
+            div.appendChild(price)
+            div.appendChild(description)
+            div.appendChild(btn)
+            document.getElementById("main").appendChild(div)
+
+            
+        }
+    );
+
+    </script>
+
+</body>
+</html>

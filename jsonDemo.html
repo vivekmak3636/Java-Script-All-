@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+
+        let student={
+            rollno:1,
+            name:"vivek",
+            marks:1000
+        }
+        console.log(typeof(student));
+        
+        let jsondata=JSON.stringify(student) //js to json
+        console.log(jsondata);
+        console.log(typeof(jsondata));
+
+        let jsdata=JSON.parse(jsondata);
+        console.log(jsdata);
+        
+        
+
+
+    </script>
+    
+</body>
+</html>

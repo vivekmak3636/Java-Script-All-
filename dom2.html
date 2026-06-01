@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chocolate Cake Card</title>
+    <style>
+        /* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Card Container */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Title */
+.card h1 {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    position: relative;
+    display: inline-block;
+}
+
+.card h1::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+}
+
+/* Description */
+.card p:first-of-type {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Price */
+.price {
+    font-size: 36px;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 25px;
+    display: inline-block;
+    position: relative;
+}
+
+.price::before {
+    content: '$';
+    font-size: 24px;
+    position: relative;
+    top: -10px;
+    left: -3px;
+    color: #764ba2;
+}
+
+/* Button Group */
+.btn-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+/* Buttons */
+.cart, .buy {
+    flex: 1;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cart {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+}
+
+.cart:hover {
+    background: #667eea;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.buy {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+}
+
+.buy:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.cart:active, .buy:active {
+    transform: scale(0.98);
+}
+
+/* Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .card {
+        padding: 20px;
+    }
+    
+    .card h1 {
+        font-size: 28px;
+    }
+    
+    .price {
+        font-size: 30px;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .cart, .buy {
+        padding: 10px 20px;
+    }
+}
+
+/* Optional: Add a subtle gradient border effect */
+.card {
+    position: relative;
+    background: white;
+    backdrop-filter: blur(10px);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(135deg, #667eea, #764ba2, #667eea);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+    </style>
+
+</head>
+<body>
+
+    <script>
+
+        // let div = document.createElement("div");
+        // let img = document.createElement("img");
+        // let content = document.createElement("div");
+
+        // let h1 = document.createElement("h1");
+        // let p = document.createElement("p");
+        // let btn = document.createElement("button");
+
+        // // Add Class
+        // div.className = "card";
+        // content.className = "content";
+
+        // // Image
+        // img.src = "https://whipped.in/cdn/shop/files/WhatsAppImage2023-12-12at11.29.28PM_1080x.jpg?v=1748459537";
+
+        // // Text Content
+        // h1.textContent = "Chocolate Cake";
+
+        // p.textContent =
+        // "Delicious and creamy chocolate cake made with rich cocoa, fresh cream, and soft layers. Perfect for birthdays, celebrations, and sweet cravings.";
+
+        // btn.textContent = "Order Now";
+
+        // // Append Elements
+        // content.appendChild(h1);
+        // content.appendChild(p);
+        // content.appendChild(btn);
+
+        // div.appendChild(img);
+        // div.appendChild(content);
+
+        // document.body.appendChild(div);
+
+
+
+
+
+
+
+
+
+        // example 1 of dom append child and crae Element in java script
+        // let div = document.createElement("div");
+        // let img = document.createElement("img");
+        // let content = document.createElement("div");
+        // let h1 = document.createElement("h1");
+        // let p = document.createElement("p");
+        // let priceBox = document.createElement("div");
+        // let price = document.createElement("h2");
+        // let stock = document.createElement("span");
+        // let btn = document.createElement("button");
+
+
+
+        // // ADD CLASSES
+
+        // div.classList.add("card");
+        // content.classList.add("content");
+        // priceBox.classList.add("price");
+
+
+
+        // // IMAGE
+
+        // img.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPA00uQnHCpQ6_PHSZIVA5znNLIJYdRlaoWQ&s";
+
+
+
+        // // TEXT CONTENT
+
+        // h1.textContent = "Toyota Fortuner";
+
+        // p.textContent =
+        // "The Toyota Fortuner is a premium luxury SUV with powerful performance, stylish design, advanced safety, and ultimate comfort for every journey.";
+
+        // price.textContent = "₹45,00,000";
+
+        // stock.textContent = "Available";
+
+        // btn.textContent = "Order Now";
+
+
+
+        // // APPEND ELEMENTS
+
+        // document.body.appendChild(div);
+
+        // div.appendChild(img);
+        // div.appendChild(content);
+
+        // content.appendChild(h1);
+        // content.appendChild(p);
+
+        // content.appendChild(priceBox);
+
+        // priceBox.appendChild(price);
+        // priceBox.appendChild(stock);
+
+        // content.appendChild(btn);
+            let div = document.createElement("div");
+    let h1 = document.createElement("h1");
+    let p = document.createElement("p");
+    let price = document.createElement("p");
+    let btn1 = document.createElement("button");
+    let btn2 = document.createElement("button");
+    let btnGroup = document.createElement("div");
+
+
+
+    // CLASS
+
+    div.classList.add("card");
+    price.classList.add("price");
+    btn1.classList.add("cart");
+    btn2.classList.add("buy");
+    btnGroup.classList.add("btn-group");
+
+
+
+    // CONTENT
+
+    h1.textContent = "Football";
+
+    p.textContent = "Nivia Football with premium quality and strong grip for professional matches.";
+
+    price.textContent = "$20";
+
+    btn1.textContent = "Add Cart";
+
+    btn2.textContent = "Buy Now";
+
+
+
+    // APPEND
+
+    document.body.appendChild(div);
+
+    div.appendChild(h1);
+    div.appendChild(p);
+    div.appendChild(price);
+
+    div.appendChild(btnGroup);
+
+    btnGroup.appendChild(btn1);
+    btnGroup.appendChild(btn2);
+
+        </script>
+
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <style>
+    /* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f0e1 0%, #f8f4e8 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+#main {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+/* Product Card Styling */
+#main > div {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+#main > div:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Image Styling */
+#main > div img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+#main > div:hover img {
+    transform: scale(1.05);
+}
+
+/* Product Name */
+#main > div h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4a2c2a;
+    padding: 18px 20px 8px 20px;
+    margin: 0;
+    letter-spacing: -0.3px;
+    border-bottom: 2px solid #f0e6d2;
+}
+
+/* Description */
+#main > div p:first-of-type {
+    font-size: 0.95rem;
+    color: #6b5b4e;
+    padding: 12px 20px;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+/* Price Styling */
+#main > div p:last-of-type {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #c0392b;
+    padding: 10px 20px;
+    margin: 0;
+    display: inline-block;
+    position: relative;
+}
+
+#main > div p:last-of-type::before {
+    content: '₹';
+    font-size: 1.2rem;
+    margin-right: 3px;
+    color: #c0392b;
+}
+
+/* Order Button */
+#main > div button {
+    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    margin: 0 20px 20px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: inherit;
+    box-shadow: 0 4px 12px rgba(192, 57, 43, 0.3);
+}
+
+#main > div button:hover {
+    background: linear-gradient(135deg, #a93226 0%, #c0392b 100%);
+    transform: scale(1.02);
+    box-shadow: 0 6px 16px rgba(192, 57, 43, 0.4);
+}
+
+#main > div button:active {
+    transform: scale(0.98);
+}
+
+/* Page Title - Optional (adds bakery header feel) */
+body::before {
+    content: "🍰 Gourmet Cake Collection 🎂";
+    display: block;
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #4a2c2a;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 15px;
+    }
+    
+    #main {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        padding: 10px;
+    }
+    
+    #main > div h1 {
+        font-size: 1.3rem;
+        padding: 15px 15px 5px 15px;
+    }
+    
+    #main > div p:first-of-type {
+        font-size: 0.85rem;
+        padding: 8px 15px;
+    }
+    
+    #main > div p:last-of-type {
+        font-size: 1.4rem;
+        padding: 8px 15px;
+    }
+    
+    #main > div button {
+        padding: 12px 15px;
+        margin: 0 15px 15px 15px;
+        font-size: 0.9rem;
+    }
+    
+    body::before {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    #main {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    body::before {
+        font-size: 1.3rem;
+        white-space: normal;
+        padding: 0 10px;
+    }
+}
+
+/* Subtle animation on page load */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#main > div {
+    animation: fadeInUp 0.5s ease backwards;
+}
+
+#main > div:nth-child(1) { animation-delay: 0.05s; }
+#main > div:nth-child(2) { animation-delay: 0.1s; }
+#main > div:nth-child(3) { animation-delay: 0.15s; }
+#main > div:nth-child(4) { animation-delay: 0.2s; }
+#main > div:nth-child(5) { animation-delay: 0.25s; }
+#main > div:nth-child(6) { animation-delay: 0.3s; }
+#main > div:nth-child(7) { animation-delay: 0.35s; }
+#main > div:nth-child(8) { animation-delay: 0.4s; }
+#main > div:nth-child(9) { animation-delay: 0.45s; }
+#main > div:nth-child(10) { animation-delay: 0.5s; }
+   </style>
+</head>
+
+<body>
+    <div id="main"></div>
+
+    <script>
+        let product = [
+            {
+                name: "Red Velvet Cake",
+                description: "Soft and creamy red velvet cake",
+                img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587",
+                price: "500"
+            },
+            {
+                name: "Chocolate Cake",
+                description: "Rich chocolate layered cake",
+                img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c",
+                price: "650"
+            },
+            {
+                name: "Black Forest Cake",
+                description: "Delicious cake with cherries and cream",
+                img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e",
+                price: "700"
+            },
+            {
+                name: "Strawberry Cake",
+                description: "Fresh strawberry flavored cake",
+                img: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3",
+                price: "550"
+            },
+            {
+                name: "Pineapple Cake",
+                description: "Classic pineapple cream cake",
+                img: "https://images.unsplash.com/photo-1621303837174-89787a7d4729",
+                price: "450"
+            },
+            {
+                name: "Vanilla Cake",
+                description: "Simple and tasty vanilla cake",
+                img: "https://images.unsplash.com/photo-1571115764595-644a1f56a55c",
+                price: "400"
+            },
+            {
+                name: "Butterscotch Cake",
+                description: "Crunchy butterscotch flavor cake",
+                img: "https://images.unsplash.com/photo-1559622214-f8a9850965bb",
+                price: "600"
+            },
+            {
+                name: "Blueberry Cake",
+                description: "Sweet blueberry cream cake",
+                img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636",
+                price: "750"
+            },
+            {
+                name: "Fruit Cake",
+                description: "Mixed fruit delicious cake",
+                img: "https://images.unsplash.com/photo-1509440159596-0249088772ff",
+                price: "800"
+            },
+            {
+                name: "Mango Cake",
+                description: "Fresh mango flavored cake",
+                img: "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f",
+                price: "650"
+            }
+        ];
+        product.forEach(function (product) {
+            let div = document.createElement("div");
+            let name = document.createElement("h1");
+            let des = document.createElement("p");
+            let img = document.createElement("img");
+            let prices = document.createElement("p");
+            let btn = document.createElement("button");
+
+            img.src=product.img;
+            name.textContent=product.name;
+            des.textContent=product.description;
+            prices.textContent=product.price;
+            btn.textContent="ORDER NOW"
+
+            div.appendChild(img)
+            div.appendChild(name)
+            div.appendChild(des)
+            div.appendChild(prices)
+            div.appendChild(btn)
+
+            document.getElementById("main").appendChild(div)
+        }
+        );
+    </script>
+</body>
+
+</html>

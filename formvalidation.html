@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+    <style>
+        /* Body styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* Full screen height */
+        }
+
+        /* Form container styling */
+        .form-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            /* Fixed width for form */
+        }
+
+        /* Form heading */
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Each form field group */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        /* Labels styling */
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        /* Input fields styling */
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group input[type="tel"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        /* Radio buttons spacing */
+        .form-group input[type="radio"] {
+            margin-right: 5px;
+        }
+
+        /* Gender label spacing */
+        .form-group .gender-label {
+            margin-right: 15px;
+            font-weight: normal;
+        }
+
+        /* Submit button styling */
+        .form-group button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Submit button hover effect */
+        .form-group button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Error message styling */
+        span {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Registration Form</h2> <!-- Form with onsubmit calling Validate function -->
+        <form id="registrationForm" onsubmit="return Validate();"> <!-- Username field -->
+            <div class="form-group"> <label for="username">Username:</label> <input type="text" id="username"
+                    name="username" placeholder="Enter your username" /> <!-- Error message span for username --> <span
+                    id="e1"></span> </div> <!-- Mobile number field -->
+            <div class="form-group"> <label for="mobileno">Mobile No:</label> <input type="tel" id="mobileno"
+                    name="mobileno" placeholder="Enter your mobile number" />
+                <!-- Error message span for mobile number --> <span id="e2"></span> </div> <!-- Email field -->
+            <div class="form-group"> <label for="email">Email ID:</label> <input type="text" id="email" name="email"
+                    placeholder="Enter your email" /> <!-- Error message span for email --> <span id="e3"></span> </div>
+            <!-- Password field -->
+            <div class="form-group"> <label for="password">Password:</label> <input type="password" id="password"
+                    name="password" placeholder="Enter your password" /> <!-- Error message span for password --> <span
+                    id="e4"></span> </div> <!-- Confirm password field -->
+            <div class="form-group"> <label for="confirmPassword">Confirm Password:</label> <input type="password"
+                    id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" />
+                <!-- Error message span for confirm password --> <span id="e5"></span> </div> <!-- Gender selection -->
+            <div class="form-group"> <label>Gender:</label> <input type="radio" id="genderMale" name="gender"
+                    value="Male" /> <label for="genderMale" class="gender-label">Male</label> <input type="radio"
+                    id="genderFemale" name="gender" value="Female" /> <label for="genderFemale"
+                    class="gender-label">Female</label> <input type="radio" id="genderOther" name="gender"
+                    value="Other" /> <label for="genderOther" class="gender-label">Other</label> </div>
+            <!-- Error message span for gender --> <span id="e6"></span> <!-- Submit button -->
+            <div class="form-group"> <button type="submit" id="submitBtn">Register</button> </div>
+        </form>
+    </div>
+    <script> 
+    // Function to validate form fields 
+        function Validate() {
+            // Get input elements 
+            let username = document.getElementById("username");
+            let mobileno = document.getElementById("mobileno");
+            let password = document.getElementById("password");
+            let email = document.getElementById("email");
+            let confirmPassword = document.getElementById("confirmPassword");
+            let gender = document.getElementsByName("gender");
+            // Get error spans 
+            let e1 = document.getElementById("e1");
+            let e2 = document.getElementById("e2");
+            let e3 = document.getElementById("e3");
+            let e4 = document.getElementById("e4");
+            let e5 = document.getElementById("e5");
+            let e6 = document.getElementById("e6");
+            // Regex for password, email, and Indian mobile number 
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            const indianRegex = /^[6-9]\d{9}$/;
+            // Error messages object 
+            let error = { 
+                usererr: "", 
+                paserr: "", 
+                mobileerr: "", 
+                emailerr: "", 
+                gendererr: "", 
+                confirmerr: "", 
+            };
+            // Username validation
+            if (username.value == "") {
+                error.usererr = "Fill username";
+            }
+            // Password validation 
+            if (password.value == "") {
+                error.paserr = "Fill password";
+            } else {
+                if (!passwordRegex.test(password.value)) {
+                    error.paserr = error.paserr + "<br>password must have at least one uppercase letter, one lowercase letter, one number, one special character, and a minimum length 8 characters";
+                }
+            }
+
+            // Confirm password validation 
+            if (confirmPassword.value == "") { error.confirmerr = "Fill confirm password"; }
+            // Email validation 
+            if (email.value == "") {
+                error.emailerr = "Fill email address";
+            } else {
+                if (!emailRegex.test(email.value)) {
+                    error.emailerr = error.emailerr + " <br> Invalid Email format";
+
+                }
+            }
+            // Mobile number validation 
+            if (mobileno.value == "") { error.mobileerr = "Fill mobile number"; }
+            else {
+                if (!indianRegex.test(mobileno.value)) {
+                    error.mobileerr = error.mobileerr + " <br> Invalid mobile number";
+                }
+            }
+            // Gender validation: check if any radio button is selected 
+            let genderSelected = false;
+            for (let i = 0; i < gender.length; i++) {
+                if (gender[i].checked) {
+                    genderSelected = true; break;
+
+                }
+            }
+            if (!genderSelected) {
+                error.gendererr = "Select any gender";
+
+            }
+            // Display error messages in respective span
+            e1.innerHTML = error.usererr;
+            e2.innerHTML = error.mobileerr;
+            e3.innerHTML = error.emailerr;
+            e4.innerHTML = error.paserr;
+            e5.innerHTML = error.confirmerr;
+            e6.innerHTML = error.gendererr;
+            // Prevent form submission 
+            return false; 
+        }
+    </script>
+
+</body>
+
+</html>

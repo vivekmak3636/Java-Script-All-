@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //create an objects
+        let students = {
+            name: "vivek",
+            age: 21,
+            birthdate: "17/2/2005",
+            educations: "BCA"
+        }
+        //calling objects
+        console.log(students);
+
+        //Accessing Object Values
+        console.log("**Accessing property access name**");
+        console.log(students.name);
+
+        //Adding New Property
+        console.log("**Adding property new city  added**");
+        students.city = "Bhavngar";
+        console.log(students);
+
+        //updated Property
+        console.log("**updateing property name is updated**");
+        students.name = "rajesh";
+        console.log(students);
+
+        //  Object with Function
+        console.log("**Object with Function**")
+        let person = {
+            name: "Amit",
+            greet: function () {
+                console.log("Hello " + this.name);
+            }
+        };
+        person.greet();  // Hello Amit
+
+
+        //Nested Object
+        console.log("**Nested Object**");
+        let user = {
+            name: "Ravi",
+            address: {
+                city: "Surat",
+                pin: 395006
+            }
+        };
+
+        console.log(user.address.city); // Surat
+    </script>
+</body>
+
+</html>

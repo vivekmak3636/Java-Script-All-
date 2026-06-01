@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    padding: 2rem 1.5rem;
+    min-height: 100vh;
+}
+
+/* Main Container - Grid Layout */
+#main {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Individual Post Cards */
+#main > div {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+#main > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Post ID (h1) */
+#main > div h1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    display: inline-block;
+    width: 100%;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Post Title (h2) */
+#main > div h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #2d3748;
+    padding: 1rem 1.25rem 0.5rem 1.25rem;
+    margin: 0;
+    line-height: 1.4;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Post Body (p) */
+#main > div p {
+    color: #4a5568;
+    line-height: 1.6;
+    padding: 1rem 1.25rem 1.25rem 1.25rem;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+    
+    #main {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    #main > div h2 {
+        font-size: 1.1rem;
+    }
+    
+    #main > div p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Loading State (optional, if you want to add a loader later) */
+#main:empty::before {
+    content: "📡 Loading posts...";
+    display: block;
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.1rem;
+    color: #667eea;
+    font-weight: 500;
+    grid-column: 1 / -1;
+}
+    </style>
+</head>
+<body>
+    <div id="main"></div>
+    <script>
+
+        fetch("https://jsonplaceholder.typicode.com/posts")
+        .then((res)=>res.json())
+        .then((data)=>showData(data))
+        .catch((err)=>console.log(err));
+        
+        function showData(data)
+        {
+            data.forEach((item)=>{
+                // console.log(item);
+                let div=document.createElement("div");
+                let h1=document.createElement("h1");
+                let h2=document.createElement("h2");
+                let p=document.createElement("p");
+
+                h1.textContent=item.id;
+                h2.textContent=item.title;
+                p.textContent=item.body;
+
+                div.appendChild(h1);
+                div.appendChild(h2);
+                div.appendChild(p);
+
+                document.getElementById("main").appendChild(div);
+                
+            })
+        }
+        
+
+
+    </script>
+    
+</body>
+</html>

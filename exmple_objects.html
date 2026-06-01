@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //example 1 complex
+      /*  let user = {
+            id: 101,
+            name: "Rahul",
+            skills: ["JS", "React", "Node"],
+            address: {
+                city: "Ahmedabad",
+                geo: {
+                    lat: 23.0225,
+                    lng: 72.5714
+                }
+            },
+            projects: [
+                { name: "E-commerce", status: "completed" },
+                { name: "Chat App", status: "ongoing" }
+            ]
+        };
+
+        // Access deep values
+        console.log(user.address.geo.lat);
+        console.log(user.projects[1].name);
+        console.log(user.projects[1].status);
+        */
+
+        //example 2
+        let bankAccount = {
+    owner: "Ravi",
+    balance: 1000,
+
+    deposit(amount) {
+        this.balance += amount;
+        return this.balance;
+    },
+
+    withdraw(amount) {
+        if (amount > this.balance) {
+            return "Insufficient balance";
+        }
+        this.balance -= amount;
+        return this.balance;
+    }
+};
+
+console.log(bankAccount.deposit(500));
+console.log(bankAccount.withdraw(300));
+    </script>
+</body>
+
+</html>
